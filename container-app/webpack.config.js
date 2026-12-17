@@ -4,11 +4,14 @@ const { ModuleFederationPlugin } = require("webpack").container;
 const path = require("path");
 
 module.exports = {
-  entry: "./src/index",
+  entry: "./src/index.js",
   mode: "development",
   devServer: {
     static: path.join(__dirname, "dist"),
     port: 3001,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+    },
   },
   output: {
     publicPath: "auto",
@@ -19,12 +22,15 @@ module.exports = {
         test: /\.jsx?$/,
         loader: "babel-loader",
         exclude: /node_modules/,
-        type: "javascript/esm",
+        type: "javascript/auto",
         options: {
           presets: ["@babel/preset-react"],
         },
       },
     ],
+  },
+  resolve: {
+    extensions: [".js", ".jsx"], // needed if any files are .jsx
   },
   plugins: [
     new ModuleFederationPlugin({
